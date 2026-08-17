@@ -18,7 +18,7 @@ export default function OwnerPanel() {
     setLoading(true);
     setLoginError('');
     try {
-      const res = await fetch('/api/owner/leads', { headers: { 'Authorization': header } });
+      const res = await fetch((import.meta.env.VITE_API_URL || '') + '/api/owner/leads', { headers: { 'Authorization': header } });
       if (res.ok) {
         setAuthHeader(header);
         const data = await res.json();
@@ -35,7 +35,7 @@ export default function OwnerPanel() {
   };
 
   const fetchConfig = async (header) => {
-    const res = await fetch('/api/owner/config', { headers: { 'Authorization': header } });
+    const res = await fetch((import.meta.env.VITE_API_URL || '') + '/api/owner/config', { headers: { 'Authorization': header } });
     if (res.ok) {
       const data = await res.json();
       setConfig(data.data);
@@ -45,7 +45,7 @@ export default function OwnerPanel() {
   const handleSaveConfig = async () => {
     setLoading(true);
     try {
-      const res = await fetch('/api/owner/config', {
+      const res = await fetch((import.meta.env.VITE_API_URL || '') + '/api/owner/config', {
         method: 'PUT',
         headers: { 'Authorization': authHeader, 'Content-Type': 'application/json' },
         body: JSON.stringify({ data: config })

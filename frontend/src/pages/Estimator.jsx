@@ -12,7 +12,7 @@ export default function Estimator() {
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    fetch('/api/config/active')
+    fetch((import.meta.env.VITE_API_URL || '') + '/api/config/active')
       .then(res => {
         if (!res.ok) throw new Error('Failed to load estimator');
         return res.json();
@@ -67,7 +67,7 @@ export default function Estimator() {
     }
     setSubmitting(true);
     try {
-      const res = await fetch('/api/estimator/calculate', {
+      const res = await fetch((import.meta.env.VITE_API_URL || '') + '/api/estimator/calculate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ answers, contact })

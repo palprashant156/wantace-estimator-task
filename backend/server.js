@@ -1,6 +1,8 @@
 const express = require('express');
 const cors = require('cors');
-const knex = require('knex')(require('./knexfile').development);
+const environment = process.env.NODE_ENV || 'development';
+const knexConfig = require('./knexfile')[environment];
+const knex = require('knex')(knexConfig);
 const crypto = require('crypto');
 
 const app = express();

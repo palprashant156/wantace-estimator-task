@@ -1,7 +1,7 @@
 # Decisions
 
 ## Assumptions & Scope Choices
-- **Database Choice**: I chose SQLite with Knex instead of PostgreSQL. The prompt stated "MongoDB or Postgres... Choosing something else is fine if you can justify it". SQLite is chosen because it requires absolutely zero configuration or external services to run locally, making it perfect for a 24-hour take-home task that needs to run cleanly on a reviewer's machine immediately after cloning.
+- **Database Choice**: I initially chose SQLite for a zero-configuration local setup. However, to support a reliable free-tier deployment (like Render, which uses an ephemeral file system), the `knexfile.js` has been updated to automatically use Postgres if a `DATABASE_URL` is provided. This hybrid approach ensures the best of both worlds: zero configuration for local review (SQLite) and permanent storage in production (Postgres).
 - **Styling**: I chose Vanilla CSS rather than Tailwind or a UI framework to keep the project "human-made" and explicitly avoid over-engineering. It's clean, fast, and meets the criteria without adding build complexity.
 - **Frontend State**: I used plain React state rather than Redux or Context API. The application is small enough that prop drilling or simple component state is sufficient and more maintainable for this scale.
 

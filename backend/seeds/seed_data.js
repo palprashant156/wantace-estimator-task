@@ -5,7 +5,13 @@ const fs = require('fs');
  * @returns { Promise<void> } 
  */
 exports.seed = async function(knex) {
-  // Deletes ALL existing entries
+  // Only seed if config is completely empty (prevent wiping data on server restart)
+  const existingConfig = await knex('config').first();
+  if (existingConfig) {
+    console.log('Database already seeded, skipping seed script.');
+    return;
+  }
+
   await knex('leads').del();
   await knex('config').del();
 

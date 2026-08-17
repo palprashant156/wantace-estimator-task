@@ -1,7 +1,7 @@
 module.exports = {
   development: {
-    client: 'sqlite3',
-    connection: {
+    client: process.env.DATABASE_URL ? 'pg' : 'sqlite3',
+    connection: process.env.DATABASE_URL || {
       filename: './dev.sqlite3'
     },
     useNullAsDefault: true,
@@ -10,6 +10,9 @@ module.exports = {
     },
     seeds: {
       directory: './seeds'
-    }
+    },
+    ...(process.env.DATABASE_URL && {
+      ssl: { rejectUnauthorized: false }
+    })
   }
 };
